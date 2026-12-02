@@ -14,6 +14,11 @@ const address = ship.addressLines.join('\n');
     <div class="foot">
       <a class="btn primary block" href={venmoUrl()} data-track="venmo_open" data-track-method="venmo">Give with Venmo</a>
       <p class="small muted" style="margin:8px 0 0;text-align:center">Opens Venmo with our details filled in</p>
+      <div class="note inapp-only small" style="margin-top:12px">
+        <b>Opening this from Facebook or Instagram?</b>
+        Venmo can’t open from inside those apps. Tap the ⋯ menu and choose “Open in browser”, or open the Venmo app and send to <b style="display:inline">@{venmo.handle}</b>.
+        <button type="button" class="btn sm" style="margin-top:10px" data-copy={`@${venmo.handle}`} data-copy-fail="Press and hold the name above">Copy @{venmo.handle}</button>
+      </div>
     </div>
   </article>
 

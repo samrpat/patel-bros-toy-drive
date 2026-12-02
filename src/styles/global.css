@@ -224,3 +224,7 @@ dialog.lightbox::backdrop{background:rgba(23,19,15,.88)}
 dialog.lightbox img{max-width:100%;max-height:80vh;border-radius:12px;margin:auto;width:auto;height:auto}
 dialog.lightbox p{color:#fff;text-align:center;margin:12px 0}
 dialog.lightbox .lb-nav{display:flex;justify-content:center;gap:12px}
+
+/* Shown only inside Facebook, Instagram and similar in-app browsers (see Base.astro). */
+.inapp-only{display:none}
+html[data-inapp="1"] .inapp-only{display:block}

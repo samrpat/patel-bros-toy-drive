@@ -59,6 +59,10 @@ const jsonLd = {
         var days = Math.round((Date.parse(stateCfg.deadline) - Date.parse(today)) / 864e5);
         document.documentElement.dataset.state = ended ? 'ended' : 'active';
         window.__campaign = { ended: ended, daysLeft: days };
+        // Facebook, Instagram and similar in-app browsers can't open the Venmo app.
+        // ?inapp=1 forces this view for testing.
+        var inapp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Snapchat|TikTok|musical_ly|MicroMessenger|LinkedInApp|Pinterest|Line\//i.test(navigator.userAgent) || new URLSearchParams(location.search).get('inapp') === '1';
+        if (inapp) document.documentElement.dataset.inapp = '1';
       })();
     </script>
 
@@ -105,7 +109,7 @@ const jsonLd = {
             await navigator.clipboard.writeText(btn.dataset.copy);
             btn.textContent = 'Copied';
           } catch {
-            btn.textContent = 'Press and hold the address to copy';
+            btn.textContent = btn.dataset.copyFail || 'Press and hold the address to copy';
           }
           setTimeout(() => (btn.textContent = label), 2200);
         });
