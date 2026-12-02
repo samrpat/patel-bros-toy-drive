@@ -12,7 +12,7 @@ const address = ship.addressLines.join('\n');
     <p class="sub">{venmo.tagline}</p>
     <p>Send any amount to <b>@{venmo.handle}</b> and we’ll buy the toys.</p>
     <div class="foot">
-      <a class="btn primary block" href={venmoUrl()} target="_blank" rel="noopener" data-track="venmo_open" data-track-method="venmo">Give with Venmo</a>
+      <a class="btn primary block" href={venmoUrl()} data-track="venmo_open" data-track-method="venmo">Give with Venmo</a>
       <p class="small muted" style="margin:8px 0 0;text-align:center">Opens Venmo with our details filled in</p>
     </div>
   </article>

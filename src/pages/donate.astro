@@ -39,7 +39,7 @@ const shareUrl = new URL(href('/'), Astro.site).href;
           <header><Icon name="venmo" /><div><h2>Venmo</h2><p class="muted" style="margin:0">{venmo.tagline}</p></div></header>
           <div style="display:grid;gap:16px">
             <p style="margin:0">Send any amount to <b>@{venmo.handle}</b>. We’ll take it to the store and fill the carts.</p>
-            <a class="btn primary block" href={venmoUrl()} target="_blank" rel="noopener" data-track="venmo_open" data-track-method="venmo">Give with Venmo</a>
+            <a class="btn primary block" href={venmoUrl()} data-track="venmo_open" data-track-method="venmo">Give with Venmo</a>
             <p class="small muted" style="margin:-6px 0 0">The button opens Venmo with the recipient and a note already filled in. Just enter an amount and pay.</p>
             {content.venmoUse ? <div class="note"><b>What your money does</b>{content.venmoUse}</div> : null}
           </div>
