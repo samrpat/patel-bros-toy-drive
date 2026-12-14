@@ -228,3 +228,14 @@ dialog.lightbox .lb-nav{display:flex;justify-content:center;gap:12px}
 /* Shown only inside Facebook, Instagram and similar in-app browsers (see Base.astro). */
 .inapp-only{display:none}
 html[data-inapp="1"] .inapp-only{display:block}
+
+/* between drives: thank-you page */
+.ty-hero{padding:30px 0 44px}
+.ty-line{display:block}
+.ty-photo{width:100%;max-width:min(960px,max(560px,calc((100vh - 260px) * 4 / 3)));height:auto;margin:22px auto 0;border-radius:22px;border:2px solid var(--ink)}
+.ty-message{max-width:40ch;margin:28px auto 0;font-size:1.3rem;line-height:1.45}
+.ty-message p:last-child{margin:0}
+.ty-thanks{font-family:Chewy,"Arial Rounded MT Bold",sans-serif;font-size:clamp(1.6rem,5vw,2.1rem);line-height:1.25;max-width:32ch;margin:0 auto 28px}
+.ty-logos{grid-template-columns:1fr;max-width:780px;margin:0 auto}
+@media(min-width:700px){.partners.ty-logos{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.ty-hero{padding:48px 0 76px}}

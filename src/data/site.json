@@ -1,6 +1,7 @@
 {
   "name": "Patel Brothers’ Toy Drive",
   "currentYear": 2026,
+  "mode": "thankyou",
   "analytics": {
     "provider": "umami",
     "umamiWebsiteId": "8b949f3e-f736-49ae-95ca-bf239402b84d",

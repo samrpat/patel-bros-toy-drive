@@ -1,0 +1,53 @@
+---
+// Photo grid with a tap-to-enlarge viewer. items: [{ photo, alt }]
+import { Image, getImage } from 'astro:assets';
+import { photo } from '../lib/campaign.js';
+const { items } = Astro.props;
+---
+<div class="gallery">
+  {items.map(async (g, i) => {
+    const src = photo(g.photo);
+    const full = await getImage({ src, width: Math.min(1600, src.width) });
+    return (
+      <button type="button" style={`--r:${(src.width / src.height).toFixed(3)}`} data-lightbox={full.src} data-caption={g.alt} data-index={i} aria-label={`Enlarge photo: ${g.alt}`}>
+        <Image src={src} alt={g.alt} width={800} loading="lazy" />
+      </button>
+    );
+  })}
+</div>
+<dialog class="lightbox" aria-label="Photo viewer">
+  <img alt="" />
+  <p></p>
+  <div class="lb-nav">
+    <button class="btn sm" type="button" data-lb="prev">Previous</button>
+    <button class="btn sm" type="button" data-lb="next">Next</button>
+    <button class="btn sm" type="button" data-lb="close">Close</button>
+  </div>
+</dialog>
+
+<script>
+  const dlg = document.querySelector('dialog.lightbox');
+  const items = [...document.querySelectorAll('[data-lightbox]')];
+  if (dlg && items.length) {
+    const img = dlg.querySelector('img');
+    const cap = dlg.querySelector('p');
+    let i = 0;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      img.src = items[i].dataset.lightbox;
+      img.alt = items[i].dataset.caption;
+      cap.textContent = items[i].dataset.caption;
+    };
+    items.forEach((b, n) => b.addEventListener('click', () => { show(n); dlg.showModal(); }));
+    dlg.addEventListener('click', (e) => {
+      const a = e.target.closest('[data-lb]')?.dataset.lb;
+      if (a === 'prev') show(i - 1);
+      else if (a === 'next') show(i + 1);
+      else if (a === 'close' || e.target === dlg) dlg.close();
+    });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(i - 1);
+      if (e.key === 'ArrowRight') show(i + 1);
+    });
+  }
+</script>

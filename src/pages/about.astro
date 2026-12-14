@@ -3,9 +3,10 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Band from '../components/Band.astro';
 import Tbc from '../components/Tbc.astro';
-import { campaign, logo, photo, canShow } from '../lib/campaign.js';
+import { campaign, logo, photo, canShow, site, href } from '../lib/campaign.js';
 const { content } = campaign;
 const showPhoto = canShow('lastYearPhotos');
+if (site.mode === 'thankyou') return Astro.redirect(href('/'));
 ---
 <Base title="About & FAQ" current="about"
   description={`About the Patel Brothers’ Toy Drive: a community toy drive, now in its ${campaign.edition} year, collecting new toys for K–8 kids with the YMCA of Greater Boston, local partners, and neighbors like you.`}>

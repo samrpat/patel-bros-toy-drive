@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import { campaign, logo, photo } from '../lib/campaign.js';
+const t = campaign.thankYou;
+const partners = t.logos.map((id) => campaign.partners.find((p) => p.id === id));
+const gallery = t.photos.map((p) => ({ photo: p.file, alt: p.alt }));
+---
+<Base current="home" sticky={false}>
+  <section class="ty-hero center">
+    <div class="wrap">
+      <p class="eyebrow">Our {campaign.edition} toy drive is complete</p>
+      <h1><span class="mark">{t.toys}.</span> <span class="ty-line">Thank you!</span></h1>
+      <Image class="ty-photo" src={photo(t.mainPhoto.file)} alt={t.mainPhoto.alt} widths={[480, 800, 1024]} sizes="(min-width: 1000px) 960px, 100vw" loading="eager" fetchpriority="high" />
+      <div class="ty-message">
+        {t.message.map((line) => <p>{line}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="soft center">
+    <div class="wrap">
+      <p class="ty-thanks">{t.specialThanks}</p>
+      <div class="partners ty-logos">
+        {partners.map((p) => (
+          <div><Image src={logo(p.logo)} alt={p.name} height={152} densities={[1, 2]} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Along the way</h2><p class="muted">Select any photo to see it larger.</p></div>
+      <Gallery items={gallery} />
+    </div>
+  </section>
+</Base>

@@ -2,9 +2,16 @@
   "_note": "Past results. Source: last year's website. Hidden on the public site until `confirmed.history` is true in the current campaign file.",
   "years": [
     {
+      "year": 2026,
+      "headline": "900+ toys",
+      "note": "Our biggest year so far.",
+      "photo": "2026-team-toy-wall.jpg",
+      "alt": "The three brothers in front of the 2026 toy collection"
+    },
+    {
       "year": 2025,
       "headline": "878 toys",
-      "note": "Our biggest year so far.",
+      "note": null,
       "photo": "toy-wall.jpg",
       "alt": "The three brothers sitting in front of the 2025 toy collection"
     },

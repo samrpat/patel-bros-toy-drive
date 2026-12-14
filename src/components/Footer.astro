@@ -2,6 +2,7 @@
 import { site, campaign, href } from '../lib/campaign.js';
 import Tbc from './Tbc.astro';
 const c = campaign.content.contact;
+const thanks = site.mode === 'thankyou';
 ---
 <footer>
   <div class="wrap">
@@ -10,11 +11,11 @@ const c = campaign.content.contact;
       <span class="muted">{campaign.tagline}.</span>
       {c ? <span class="muted"> Contact: <a href={`mailto:${c}`}>{c}</a></span> : <Tbc label="contact method" />}
     </div>
-    <nav aria-label="Footer">
+    {thanks ? <span class="muted small">We count visits without cookies and never collect personal details.</span> : <nav aria-label="Footer">
       <a class="active-only" href={href('/donate/')}>Donate</a>
       <a href={href('/about/')}>About &amp; FAQ</a>
       <a href={href('/impact/')}>Impact</a>
       <a href={href('/about/#privacy')}>Privacy</a>
-    </nav>
+    </nav>}
   </div>
 </footer>

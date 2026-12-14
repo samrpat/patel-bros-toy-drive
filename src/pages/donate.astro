@@ -3,10 +3,11 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Tbc from '../components/Tbc.astro';
-import { campaign, href, photo, venmoUrl, directionsUrl } from '../lib/campaign.js';
+import { campaign, href, photo, venmoUrl, directionsUrl, site } from '../lib/campaign.js';
 const { venmo, dropoff, ship, content } = campaign;
 const address = ship.addressLines.join('\n');
 const shareUrl = new URL(href('/'), Astro.site).href;
+if (site.mode === 'thankyou') return Astro.redirect(href('/'));
 ---
 <Base title="How to donate" current="donate" sticky={false}
   description={`Three ways to give to the Patel Brothers’ Toy Drive by ${campaign.deadlineLabel}: Venmo, drop off at one of ${dropoff.locations.length} locations, or ship a toy directly.`}>

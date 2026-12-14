@@ -10,12 +10,14 @@ import StickyDonate from '../components/StickyDonate.astro';
 import { site, campaign, href, REVIEW } from '../lib/campaign.js';
 
 const { title, description, current = '', sticky = true } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : `${site.name} ${campaign.year} · New toys for K–8 kids`;
+const thanks = site.mode === 'thankyou';
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} ${campaign.year} · ${thanks ? 'Thank you!' : 'New toys for K–8 kids'}`;
 const desc =
   description ||
-  `The ${campaign.edition} annual Patel Brothers’ Toy Drive is collecting ${campaign.collecting} for K–8 kids through the YMCA’s Partner Schools. Donate by ${campaign.deadlineLabel}: drop off, Venmo, or ship.`;
+  (thanks ? `${campaign.thankYou.toys} collected in our best year yet. Thank you for helping us spread so much joy!` :
+  `The ${campaign.edition} annual Patel Brothers’ Toy Drive is collecting ${campaign.collecting} for K–8 kids through the YMCA’s Partner Schools. Donate by ${campaign.deadlineLabel}: drop off, Venmo, or ship.`);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = new URL(href('/og.jpg'), Astro.site).href;
+const ogImage = new URL(href('/og.jpg?v=2026-thanks'), Astro.site).href;
 const a = site.analytics;
 const provider = a.provider === 'umami' && a.umamiWebsiteId ? 'umami' : a.provider === 'ga4' && a.ga4MeasurementId ? 'ga4' : 'none';
 const stateCfg = { deadline: campaign.deadline, label: campaign.deadlineLabel, tz: campaign.timezone };
@@ -45,7 +47,7 @@ const jsonLd = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Three brothers holding hand-drawn signs that read Please, Help Us, Help Others" />
+    <meta property="og:image:alt" content={thanks ? campaign.thankYou.mainPhoto.alt : 'Three brothers holding hand-drawn signs that read Please, Help Us, Help Others'} />
     <meta name="twitter:card" content="summary_large_image" />
     {REVIEW && <meta name="robots" content="noindex" />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -82,7 +84,7 @@ const jsonLd = {
   <body class={sticky ? '' : 'no-sticky'}>
     <a class="skip" href="#main">Skip to content</a>
     {REVIEW && <div style="background:#fff6d6;color:#6b4a00;text-align:center;font-size:.85rem;padding:6px 12px;border-bottom:1.5px dashed #9a6b00;font-weight:600">Review build — yellow tags mark content awaiting confirmation. They never appear on the public site.</div>}
-    <DeadlineStrip />
+    {!thanks && <DeadlineStrip />}
     <Header current={current} />
     <main id="main">
       <slot />
