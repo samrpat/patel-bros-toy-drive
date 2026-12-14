@@ -14,7 +14,7 @@ const thanks = site.mode === 'thankyou';
 const fullTitle = title ? `${title} · ${site.name}` : `${site.name} ${campaign.year} · ${thanks ? 'Thank you!' : 'New toys for K–8 kids'}`;
 const desc =
   description ||
-  (thanks ? `${campaign.thankYou.toys} collected in our best year yet. Thank you for helping us spread so much joy!` :
+  (thanks ? `${campaign.finalToyCount} toys collected in our best year yet. Thank you for helping us spread so much joy!` :
   `The ${campaign.edition} annual Patel Brothers’ Toy Drive is collecting ${campaign.collecting} for K–8 kids through the YMCA’s Partner Schools. Donate by ${campaign.deadlineLabel}: drop off, Venmo, or ship.`);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL(href('/og.jpg?v=2026-thanks'), Astro.site).href;

@@ -7,9 +7,8 @@
   "tagline": "Please help us, help others",
   "collecting": "new, unwrapped toys",
   "beneficiary": "We’re creating a holiday store so the YMCA’s Partner Schools can make the holidays better for hundreds of K–8 kids.",
-  "finalToyCount": 900,
+  "finalToyCount": 915,
   "thankYou": {
-    "toys": "Over 900 toys",
     "message": [
       "We're so grateful for the chance each year to bring our community together.",
       "Thank you for helping us spread so much joy! Our best year yet!"
@@ -23,41 +22,7 @@
     "mainPhoto": {
       "file": "2026-team-toy-wall.jpg",
       "alt": "The three brothers and their cat sitting in front of a wall of donated toys"
-    },
-    "photos": [
-      {
-        "file": "2026-shopping-carts.jpg",
-        "alt": "Five shoppers with carts full of toys outside the store"
-      },
-      {
-        "file": "2026-shopping-checkout.jpg",
-        "alt": "Young helpers loading toys through the checkout"
-      },
-      {
-        "file": "2026-friends-tree.jpg",
-        "alt": "Friends with giant stuffed animals in front of a Christmas tree"
-      },
-      {
-        "file": "2026-sorting-games.jpg",
-        "alt": "Two volunteers holding games while sorting"
-      },
-      {
-        "file": "2026-sorting-trucks.jpg",
-        "alt": "Stacking toy trucks and cars on the tables"
-      },
-      {
-        "file": "2026-delivery-van.jpg",
-        "alt": "The delivery crew lined up beside the Story Time Crafts van"
-      },
-      {
-        "file": "2026-store-crew.jpg",
-        "alt": "Volunteers behind tables of plush toys in the holiday store"
-      },
-      {
-        "file": "2026-store-group.jpg",
-        "alt": "The finished holiday store, with volunteers in front of the backdrop"
-      }
-    ]
+    }
   },
   "venmo": {
     "handle": "stephaniepatel499",

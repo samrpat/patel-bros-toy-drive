@@ -3,7 +3,7 @@
   "years": [
     {
       "year": 2026,
-      "headline": "900+ toys",
+      "headline": "915 toys",
       "note": "Our biggest year so far.",
       "photo": "2026-team-toy-wall.jpg",
       "alt": "The three brothers in front of the 2026 toy collection"
@@ -39,28 +39,36 @@
   ],
   "gallery": [
     {
-      "photo": "shopping.jpg",
-      "alt": "Shopping day: carts full of toys outside the store"
+      "photo": "2026-shopping-carts.jpg",
+      "alt": "Five shoppers with carts full of toys outside the store"
     },
     {
-      "photo": "sorting.jpg",
-      "alt": "Sorting the toys"
+      "photo": "2026-shopping-checkout.jpg",
+      "alt": "Young helpers loading toys through the checkout"
     },
     {
-      "photo": "dropoff.jpg",
-      "alt": "Drop-off day"
+      "photo": "2026-friends-tree.jpg",
+      "alt": "Friends with giant stuffed animals in front of a Christmas tree"
     },
     {
-      "photo": "setup.jpg",
-      "alt": "Setting up the YMCA holiday store"
+      "photo": "2026-sorting-games.jpg",
+      "alt": "Two volunteers holding games while sorting"
     },
     {
-      "photo": "ymca-shop.jpg",
-      "alt": "Volunteers and staff holding toys in the YMCA holiday store"
+      "photo": "2026-sorting-trucks.jpg",
+      "alt": "Stacking toy trucks and cars on the tables"
     },
     {
-      "photo": "toys-room.jpg",
-      "alt": "A room filled with donated toys, laid out across the floor and table"
+      "photo": "2026-delivery-van.jpg",
+      "alt": "The delivery crew lined up beside the Story Time Crafts van"
+    },
+    {
+      "photo": "2026-store-crew.jpg",
+      "alt": "Volunteers behind tables of plush toys in the holiday store"
+    },
+    {
+      "photo": "2026-store-group.jpg",
+      "alt": "The finished holiday store, with volunteers in front of the backdrop"
     }
   ]
 }

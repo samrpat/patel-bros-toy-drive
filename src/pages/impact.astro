@@ -5,8 +5,7 @@ import Band from '../components/Band.astro';
 import YearsStrip from '../components/YearsStrip.astro';
 import Pending from '../components/Pending.astro';
 import Gallery from '../components/Gallery.astro';
-import { campaign, history, photo, site, href } from '../lib/campaign.js';
-if (site.mode === 'thankyou') return Astro.redirect(href('/'));
+import { campaign, history, photo } from '../lib/campaign.js';
 ---
 <Base title="Impact" current="impact"
   description="Five years of the Patel Brothers’ Toy Drive: photos and results from past drives.">
@@ -30,7 +29,7 @@ if (site.mode === 'thankyou') return Astro.redirect(href('/'));
   <Pending k="history" label="Years, totals and photos below come from last year’s website. They stay off the public site until you confirm them.">
     <section class="soft">
       <div class="wrap">
-        <div class="sec-head"><h2>Past drives</h2><p class="muted">Results from previous years.</p></div>
+        <div class="sec-head"><h2>Past drives</h2><p class="muted">Results year by year.</p></div>
         <div class="timeline">
           {history.years.map((y) => (
             <article class="yr">

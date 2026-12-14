@@ -1,6 +1,6 @@
 # Starting a new year’s drive
 
-Between drives the site shows only the thank-you page (`"mode": "thankyou"` in `src/data/site.json`; its words and photos are under `thankYou` in that year’s campaign file). To bring back the full donation site, set `"mode": "drive"` as part of the steps below.
+Between drives the site shows only the thank-you and Impact pages (`"mode": "thankyou"` in `src/data/site.json`; its words and photos are under `thankYou` in that year’s campaign file). To bring back the full donation site, set `"mode": "drive"` as part of the steps below.
 
 1. Copy `src/data/campaigns/2026.json` to `src/data/campaigns/2027.json`.
 2. In the new file update: `year`, `edition`, `deadline` (YYYY-MM-DD), `deadlineLabel`, locations, partners, and set `finalToyCount` back to `null`.
