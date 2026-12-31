@@ -19,7 +19,7 @@ Anything left as `null` is simply not shown on the public site.
 ## Running it
 
 ```bash
-npm install        # once
+npm ci             # once (Node 24, see .nvmrc)
 npm run dev        # preview at http://localhost:4321/ (exactly what the public will see)
 npm run build      # the real public site, written to dist/
 npm run publish    # build and put it live (updates in a few minutes)
@@ -29,6 +29,9 @@ The live site is served from the `gh-pages` branch. `main` holds the source. Las
 
 ## More
 
+- `docs/handoff.md` — **start here if you are new**: how it fits together, accounts to check
+
 - `docs/updating-each-year.md` — starting next year’s drive
 - `docs/measurement.md` — what is tracked and how to count real donations
 - `docs/donation-log-template.csv` — the donation log
+- `archive/` — 2026 research, design mockups and flyer (reference only)

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phase 2 Design Review — Patel Brothers’ Toy Drive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Figtree:wght@400;600;700&family=League+Spartan:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17130f;--soft:#f6f1e7;--muted:#5d564d;--red:#c62828;--green:#2a7d4f;--blue:#1f6fb5;--sun:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Figtree,system-ui,sans-serif;color:var(--ink);background:#ece7dc}
+.wrap{max-width:1500px;margin:0 auto;padding:0 24px}
+header.rev{background:var(--ink);color:#fff;padding:34px 0}
+header.rev h1{font:400 2.4rem/1.1 Chewy,sans-serif;margin:0 0 6px}
+header.rev p{margin:0;color:#e0d8ca;max-width:75ch}
+nav.toc{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--ink);z-index:5}
+nav.toc .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px;font-weight:700;white-space:nowrap}
+nav.toc a{color:inherit;text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{padding:44px 0;border-bottom:1px solid #cfc7b7}
+h2{font:400 2rem/1.1 Chewy,sans-serif;margin:0 0 6px}
+h3{font:700 1.1rem/1.2 "League Spartan",sans-serif;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 24px;max-width:80ch}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:22px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sw div{border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff;font-size:.85rem}
+.sw i{display:block;height:70px;border-bottom:2px solid var(--ink)}
+.sw b{display:block;padding:8px 10px 0}.sw span{display:block;padding:0 10px 10px;color:var(--muted)}
+.spec-chewy{font:400 2.6rem/1.05 Chewy,sans-serif}
+.spec-ls{font:700 .85rem/1.2 "League Spartan",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.spec-ls2{font:700 1.4rem/1.2 "League Spartan",sans-serif}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);font-weight:700;background:#fff}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.tbc{display:inline-block;border:1.5px dashed #9a6b00;background:#fff6d6;color:#6b4a00;border-radius:6px;padding:1px 7px;font-weight:600;font-size:.78rem}
+.mark{background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 92%,transparent 92%)}
+.frames{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding-bottom:10px}
+.frame{flex:none}
+.frame .lab{font-weight:700;margin-bottom:8px;display:flex;gap:12px;align-items:baseline}
+.frame .lab a{font-weight:600;font-size:.85rem;color:var(--blue)}
+.phone{width:394px;height:760px;border:2px solid var(--ink);border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 0 0 8px #17130f}
+.phone iframe{width:390px;height:756px;border:0;display:block}
+.desk{width:896px;height:760px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#fff}
+.desk iframe{width:1280px;height:1086px;border:0;transform:scale(.697);transform-origin:0 0;display:block}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border-bottom:1px solid #d9d1c2;padding:9px 10px;text-align:left;vertical-align:top}
+th{font-family:"League Spartan",sans-serif}
+</style>
+</head>
+<body>
+<header class="rev"><div class="wrap">
+  <h1>Phase 2 — Design Review</h1>
+  <p>Patel Brothers’ Toy Drive. These are design mockups, not the finished site. Scroll inside each phone and desktop frame; links between pages work. Buttons that would open Venmo, maps or share are switched off. Yellow dashed tags mark content that still needs your confirmation.</p>
+</div></header>
+<nav class="toc"><div class="wrap"><a href="#direction">Direction</a><a href="#system">Colour &amp; type</a><a href="#home">Home</a><a href="#donate">Donate</a><a href="#about">About &amp; FAQ</a><a href="#impact">Impact</a><a href="#ended">After the drive</a><a href="#behaviour">Navigation &amp; behaviour</a><a href="#decisions">UX decisions</a></div></nav>
+
+<section id="direction"><div class="wrap">
+  <h2>Design direction</h2>
+  <p class="sub">The flyer, turned into a website. Same black-on-white base, same headline typeface, same three columns for the three ways to give. All the warmth comes from the brothers’ photos and their hand-drawn signs.</p>
+  <div class="grid g3">
+    <div class="panel"><h3>Looks like the flyer</h3>Someone who saw the flyer on a shop counter should recognise the site instantly. That recognition is a trust signal.</div>
+    <div class="panel"><h3>Photos carry the feeling</h3>No stock images, snow effects, gradients or emoji icons. Bold black outlines and plain backgrounds keep attention on the kids and the toys.</div>
+    <div class="panel"><h3>Red means “donate”</h3>One colour is reserved for donation buttons and used for nothing else, so the next step is always obvious.</div>
+  </div>
+</div></section>
+
+<section id="system"><div class="wrap">
+  <h2>Colour and typography</h2>
+  <p class="sub">Colours are taken from this year’s signs: the candy-cane red and green of “Help Us” and the blue of “Help Others”.</p>
+  <div class="sw" style="margin-bottom:22px">
+    <div><i style="background:#17130f"></i><b>Ink</b><span>#17130F · text, outlines</span></div>
+    <div><i style="background:#fff"></i><b>Paper</b><span>#FFFFFF · background</span></div>
+    <div><i style="background:#f6f1e7"></i><b>Oatmeal</b><span>#F6F1E7 · alternate sections</span></div>
+    <div><i style="background:#c62828"></i><b>Sign red</b><span>#C62828 · donate actions only</span></div>
+    <div><i style="background:#2a7d4f"></i><b>Sign green</b><span>#2A7D4F · drop-off icon, ticks</span></div>
+    <div><i style="background:#1f6fb5"></i><b>Sign blue</b><span>#1F6FB5 · ship icon</span></div>
+    <div><i style="background:#ffd23f"></i><b>Highlighter</b><span>#FFD23F · one phrase per headline</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel">
+      <h3>Typefaces</h3>
+      <p class="spec-chewy">Patel Brothers’ Toy Drive</p>
+      <p style="color:var(--muted)">Chewy — headlines. The same face as the flyer’s title.</p>
+      <p class="spec-ls">Please help us, help others</p>
+      <p class="spec-ls2">Drop off · Venmo · Ship</p>
+      <p style="color:var(--muted)">League Spartan Bold — labels and card titles. Also from the flyer.</p>
+      <p style="font-size:1.1rem">We are collecting new, unwrapped toys for our 5th toy drive.</p>
+      <p style="color:var(--muted);margin:0">Figtree — body text. The flyer uses Canva Sans, which is only licensed inside Canva; Figtree is the closest free match.</p>
+    </div>
+    <div class="panel">
+      <h3>Building blocks</h3>
+      <p><span class="btn p">Give with Venmo</span> &nbsp; <span class="btn">Drop-off details</span></p>
+      <p style="color:var(--muted)">Primary and secondary buttons. At least 48px tall for thumbs.</p>
+      <p style="font:400 1.7rem Chewy">New toys for <span class="mark">hundreds of kids</span></p>
+      <p style="color:var(--muted)">Highlighter stroke, echoing marker on paper.</p>
+      <p><span class="tbc">To confirm</span></p>
+      <p style="color:var(--muted);margin:0">Review-only tag. Never appears on the real site: anything still unconfirmed at launch is left out.</p>
+      <p style="margin:14px 0 0;color:var(--muted)">Text contrast: ink on paper 18:1, white on sign red 5.6:1. Both pass accessibility guidelines.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="home"><div class="wrap">
+  <h2>Home</h2>
+  <p class="sub">Answers three questions on the first screen: what is this, who does it help, how do I give. The three donation cards follow immediately.</p>
+  <div class="frames">
+    <div class="frame"><div class="lab">Phone <a href="mock/home.html" target="_blank">open full page</a></div><div class="phone"><iframe src="mock/home.html" title="Home, phone"></iframe></div></div>
+    <div class="frame"><div class="lab">Desktop</div><div class="desk"><iframe src="mock/home.html" title="Home, desktop"></iframe></div></div>
+  </div>
+</div></section>
+
+<section id="donate"><div class="wrap">
+  <h2>Donate</h2>
+  <p class="sub">Full instructions for each method on one page. On a phone the Venmo button opens the app; the QR code only appears on desktop, where scanning makes sense.</p>
+  <div class="frames">
+    <div class="frame"><div class="lab">Phone <a href="mock/donate.html" target="_blank">open full page</a></div><div class="phone"><iframe src="mock/donate.html" title="Donate, phone"></iframe></div></div>
+    <div class="frame"><div class="lab">Desktop</div><div class="desk"><iframe src="mock/donate.html" title="Donate, desktop"></iframe></div></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>About &amp; FAQ</h2>
+  <p class="sub">The brothers’ story, what each partner does, and short answers to common questions.</p>
+  <div class="frames">
+    <div class="frame"><div class="lab">Phone <a href="mock/about.html" target="_blank">open full page</a></div><div class="phone"><iframe src="mock/about.html" title="About, phone"></iframe></div></div>
+    <div class="frame"><div class="lab">Desktop</div><div class="desk"><iframe src="mock/about.html" title="About, desktop"></iframe></div></div>
+  </div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+  <h2>Impact</h2>
+  <p class="sub">Past years, clearly labelled by year and kept apart from this year’s progress, followed by the photo gallery.</p>
+  <div class="frames">
+    <div class="frame"><div class="lab">Phone <a href="mock/impact.html" target="_blank">open full page</a></div><div class="phone"><iframe src="mock/impact.html" title="Impact, phone"></iframe></div></div>
+    <div class="frame"><div class="lab">Desktop</div><div class="desk"><iframe src="mock/impact.html" title="Impact, desktop"></iframe></div></div>
+  </div>
+</div></section>
+
+<section id="ended"><div class="wrap">
+  <h2>After the drive</h2>
+  <p class="sub">On December 9 the home page changes by itself: donation buttons and the countdown disappear and a thank-you with the final count takes their place. Last year this meant swapping files by hand.</p>
+  <div class="frames">
+    <div class="frame"><div class="lab">Phone</div><div class="phone"><iframe src="mock/home.html?ended" title="Home after the drive, phone"></iframe></div></div>
+    <div class="frame"><div class="lab">Desktop</div><div class="desk"><iframe src="mock/home.html?ended" title="Home after the drive, desktop"></iframe></div></div>
+  </div>
+</div></section>
+
+<section id="behaviour"><div class="wrap">
+  <h2>Navigation and behaviour</h2>
+  <p class="sub">How the pages respond when used.</p>
+  <div class="panel"><table>
+    <tr><th style="width:26%">Element</th><th>Behaviour</th></tr>
+    <tr><td>Deadline strip</td><td>Top of every page. Counts down the days automatically; on the last day reads “Last day”.</td></tr>
+    <tr><td>Header</td><td>Stays at the top while scrolling. Phone: name plus a Menu button opening four links. Desktop: links shown in full with a red Donate button.</td></tr>
+    <tr><td>Donate bar (phone only)</td><td>Fixed to the bottom of the screen on Home, About and Impact, so donating is always one tap away. Hidden on the Donate page itself and after the drive ends.</td></tr>
+    <tr><td>“Give with Venmo”</td><td>Phone: opens the Venmo app with the recipient and note filled in. Desktop: same link, plus the QR code alongside.</td></tr>
+    <tr><td>“Directions”</td><td>Opens the address in the phone’s own maps app.</td></tr>
+    <tr><td>“Copy address”</td><td>Copies the shipping address; the button briefly reads “Copied”.</td></tr>
+    <tr><td>Method chips (Donate page)</td><td>Jump to Venmo, Drop off or Ship. A link such as /donate#ship opens straight at that method, useful when sharing.</td></tr>
+    <tr><td>Five-years photo strip</td><td>Phone: swipe sideways. Desktop: all five in a row.</td></tr>
+    <tr><td>FAQ</td><td>Tap a question to open its answer. Works without JavaScript.</td></tr>
+    <tr><td>Gallery</td><td>Tap a photo to enlarge; swipe or arrow keys to move between photos.</td></tr>
+    <tr><td>“Share this page”</td><td>Phone: opens the standard share sheet (Messages, WhatsApp, etc.). Desktop: copies the link.</td></tr>
+    <tr><td>Motion</td><td>None beyond button hover states. No snow, no fade-ins.</td></tr>
+  </table></div>
+</div></section>
+
+<section id="decisions" style="border:0"><div class="wrap">
+  <h2>UX decisions and why</h2>
+  <p class="sub">The choices most likely to affect whether someone donates.</p>
+  <div class="grid g2">
+    <div class="panel"><h3>Venmo comes first, not second</h3>The flyer lists Drop off, Venmo, Ship. On the site Venmo leads, because it is the only method a visitor can finish on their phone in under a minute. Easy to change back if you prefer the flyer’s order.</div>
+    <div class="panel"><h3>The donation cards are on the home page</h3>A visitor can see an address or open Venmo without leaving the first page. The separate Donate page exists for detail and for sharing.</div>
+    <div class="panel"><h3>Addresses shown, not hidden behind a tap</h3>All three drop-off locations are readable at a glance on the home card. “Directions” is the measurable action.</div>
+    <div class="panel"><h3>No QR code on phones</h3>You cannot scan your own screen. Phones get a button; desktops get the code.</div>
+    <div class="panel"><h3>Five years of sign photos as a timeline</h3>Watching the same three boys grow up across five drives says “this is real and it lasts” faster than any paragraph.</div>
+    <div class="panel"><h3>Past numbers stay labelled as past</h3>Every figure carries its year. Nothing from previous drives is presented as this year’s progress.</div>
+    <div class="panel"><h3>Plain statements where trust is at stake</h3>What Venmo money buys and whether gifts are tax-deductible are answered next to the Venmo button, not buried.</div>
+    <div class="panel"><h3>Unconfirmed content is left out</h3>Anything still tagged “to confirm” at launch is removed, not guessed.</div>
+  </div>
+</div></section>
+</body>
+</html>
